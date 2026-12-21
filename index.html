@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>輝達反擊 × Anthropic #DeClaude 抵制潮 × $ANT 旗艦決策戰情室（2026-12-21）</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --bg2: #111827;
+    --card: #151f33;
+    --card2: #1c2942;
+    --bd: #2b3b5a;
+    --txt: #f1f5f9;
+    --muted: #94a3b8;
+    --amber: #f59e0b;
+    --amber-soft: rgba(245, 158, 11, 0.14);
+    --green: #10b981;
+    --green-soft: rgba(16, 185, 129, 0.14);
+    --red: #f43f5e;
+    --red-soft: rgba(244, 63, 94, 0.14);
+    --blue: #38bdf8;
+    --blue-soft: rgba(56, 189, 248, 0.14);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--txt);
+    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    overflow-y: auto;
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+  .app-shell {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 1760px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 14px 16px 28px;
+    gap: 12px;
+  }
+  .topbar {
+    background: linear-gradient(135deg, #0f172a 0%, #172544 100%);
+    border: 1px solid var(--bd);
+    border-top: 4px solid var(--amber);
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .top-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand { min-width: 0; flex: 1 1 360px; }
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--amber);
+    letter-spacing: 0.4px;
+  }
+  .brand h1 {
+    margin: 3px 0 0;
+    font-size: clamp(19px, 2vw, 25px);
+    line-height: 1.25;
+  }
+  .brand p {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .top-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .verdict-pill {
+    background: var(--amber-soft);
+    border: 1px solid var(--amber);
+    color: #fde68a;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    border: 1px solid var(--bd);
+    background: var(--card2);
+    color: var(--txt);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 9px;
+    text-decoration: none;
+    transition: background .15s, border-color .15s;
+  }
+  .btn:hover { background: #263656; border-color: var(--blue); }
+  .btn-primary { background: #0284c7; border-color: #38bdf8; }
+  .btn-primary:hover { background: #0369a1; }
+  .audio-drawer {
+    display: none;
+    background: #0d1526;
+    border: 1px solid var(--bd);
+    border-radius: 10px;
+    padding: 10px 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .audio-drawer.open { display: flex; }
+  .audio-drawer audio { flex: 1 1 280px; min-width: 220px; height: 36px; }
+  .audio-meta { font-size: 12px; color: var(--muted); }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .kpi {
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid var(--bd);
+    border-radius: 10px;
+    padding: 9px 11px;
+    min-width: 0;
+  }
+  .kpi-label { font-size: 11.5px; color: var(--muted); }
+  .kpi-val {
+    font-size: clamp(16px, 1.5vw, 20px);
+    font-weight: 800;
+    margin-top: 2px;
+    word-break: break-word;
+  }
+  .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .tab-btn {
+    cursor: pointer;
+    background: var(--card);
+    border: 1px solid var(--bd);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 10px;
+    border-radius: 10px;
+    text-align: center;
+    transition: all .15s;
+    min-width: 0;
+    word-break: break-word;
+  }
+  .tab-btn:hover { color: var(--txt); border-color: var(--blue); }
+  .tab-btn.active {
+    background: linear-gradient(135deg, #1d4ed8, #0369a1);
+    color: #ffffff;
+    border-color: #7dd3fc;
+  }
+  .panel { display: none; gap: 12px; min-width: 0; }
+  .panel.active { display: grid; }
+  .panel.t1-layout.active { display: flex; flex-direction: column; gap: 12px; }
+  .t1-bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 1.02fr) minmax(0, 1.08fr);
+    gap: 12px;
+    min-width: 0;
+  }
+  .story-hero {
+    background: linear-gradient(135deg, #101b31 0%, #162442 100%);
+    border: 1px solid var(--bd);
+    border-left: 5px solid var(--amber);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    min-width: 0;
+  }
+  .story-lead {
+    margin: 0;
+    font-size: 14.2px;
+    line-height: 1.68;
+    color: #e2e8f0;
+  }
+  .step-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    min-width: 0;
+  }
+  .step-card {
+    background: #0d1628;
+    border: 1px solid var(--bd);
+    border-top: 3px solid var(--blue);
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  .step-card.s-red { border-top-color: var(--red); }
+  .step-card.s-amber { border-top-color: var(--amber); }
+  .step-card.s-green { border-top-color: var(--green); }
+  .step-tag {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    color: var(--amber);
+  }
+  .step-card h3 {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.35;
+    color: #f8fafc;
+  }
+  .step-card p {
+    margin: 0;
+    font-size: 12.6px;
+    line-height: 1.6;
+    color: #cbd5e1;
+    word-break: break-word;
+  }
+  .step-meta {
+    margin-top: auto;
+    padding-top: 6px;
+    border-top: 1px dashed rgba(148,163,184,0.22);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #93c5fd;
+  }
+  .versus-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    min-width: 0;
+  }
+  .versus-card {
+    background: #0f172a;
+    border: 1px solid var(--bd);
+    border-radius: 10px;
+    padding: 12px 13px;
+    min-width: 0;
+  }
+  .versus-card.v-left { border-left: 4px solid var(--red); }
+  .versus-card.v-right { border-left: 4px solid var(--blue); }
+  .versus-card h3 { margin: 0 0 6px; font-size: 13.5px; }
+  .versus-card ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 12.5px;
+    line-height: 1.62;
+    color: #cbd5e1;
+  }
+  .versus-card li + li { margin-top: 4px; }
+  .quote-spotlight {
+    background: linear-gradient(135deg, #131c31 0%, #1c1a2e 100%);
+    border: 1px solid #3c3a5c;
+    border-left: 5px solid var(--amber);
+    border-radius: 12px;
+    padding: 15px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    min-width: 0;
+  }
+  .quote-spotlight h2 {
+    margin: 0;
+    font-size: 16px;
+    color: #fef3c7;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-bottom: 1px solid rgba(245, 158, 11, 0.28);
+    padding-bottom: 7px;
+  }
+  .quote-actors {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    min-width: 0;
+  }
+  .q-actor {
+    background: rgba(11, 17, 32, 0.78);
+    border: 1px solid var(--bd);
+    border-radius: 9px;
+    padding: 10px 12px;
+    min-width: 0;
+  }
+  .q-actor.qa-red { border-left: 3px solid var(--red); }
+  .q-actor.qa-blue { border-left: 3px solid var(--blue); }
+  .q-actor .qa-name { font-size: 13.5px; font-weight: 800; color: #f8fafc; }
+  .q-actor .qa-role { font-size: 11.5px; font-weight: 700; color: var(--amber); margin-top: 2px; }
+  .q-actor .qa-view { font-size: 12.1px; color: #cbd5e1; margin-top: 4px; line-height: 1.55; }
+  .quote-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    min-width: 0;
+  }
+  .q-card {
+    background: #0d1424;
+    border: 1px solid var(--bd);
+    border-top: 3px solid var(--amber);
+    border-radius: 10px;
+    padding: 11px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  .q-label { font-size: 11.5px; font-weight: 800; color: #fbbf24; }
+  .q-en {
+    font-size: 12px;
+    font-style: italic;
+    line-height: 1.55;
+    color: #93c5fd;
+    background: rgba(56, 189, 248, 0.07);
+    border-radius: 6px;
+    padding: 7px 9px;
+    word-break: break-word;
+  }
+  .q-zh {
+    font-size: 12.4px;
+    line-height: 1.6;
+    color: #f1f5f9;
+    word-break: break-word;
+  }
+  .glossary-card {
+    background: var(--card);
+    border: 1px solid var(--bd);
+    border-left: 4px solid var(--blue);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+  .glossary-card h2 {
+    margin: 0;
+    font-size: 15px;
+    color: #f8fafc;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    border-bottom: 1px solid rgba(148,163,184,0.18);
+    padding-bottom: 7px;
+  }
+  .glossary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 9px;
+    min-width: 0;
+  }
+  .gloss-item {
+    background: #0d1628;
+    border: 1px solid var(--bd);
+    border-radius: 9px;
+    padding: 10px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .gloss-term {
+    font-size: 13px;
+    font-weight: 800;
+    color: #fbbf24;
+    word-break: break-word;
+  }
+  .gloss-zh {
+    font-size: 11px;
+    font-weight: 700;
+    color: #7dd3fc;
+  }
+  .gloss-desc {
+    font-size: 12px;
+    line-height: 1.55;
+    color: #cbd5e1;
+    word-break: break-word;
+  }
+  .grid-3 { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1.10fr) minmax(0, 0.92fr); }
+  .grid-2 { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); }
+  .grid-2-wide { grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.72fr); }
+  .panel > *, .card, .col-stack, .mini-box, .t1-bottom > *, .story-hero > * { min-width: 0; }
+  .col-stack { display: flex; flex-direction: column; gap: 12px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--bd);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .card h2 {
+    margin: 0;
+    font-size: 15px;
+    color: #f8fafc;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    border-bottom: 1px solid rgba(148,163,184,0.18);
+    padding-bottom: 7px;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .b-amber { background: var(--amber-soft); color: #fcd34d; border: 1px solid rgba(245,158,11,0.45); }
+  .b-green { background: var(--green-soft); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.45); }
+  .b-red { background: var(--red-soft); color: #fda4af; border: 1px solid rgba(244,63,94,0.45); }
+  .b-blue { background: var(--blue-soft); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.45); }
+  .text-red { color: #fb7185; }
+  .text-green { color: #34d399; }
+  .text-amber { color: #fbbf24; }
+  .text-blue { color: #38bdf8; }
+  .mini-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .mini-box {
+    background: #0f172a;
+    border: 1px solid var(--bd);
+    border-radius: 9px;
+    padding: 9px 10px;
+  }
+  .mini-box .lbl { font-size: 11px; color: var(--muted); }
+  .mini-box .val { font-size: 15px; font-weight: 800; margin-top: 2px; }
+  .mini-box .sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.2px;
+  }
+  th, td {
+    padding: 7px 8px;
+    border-bottom: 1px solid rgba(148,163,184,0.16);
+    text-align: left;
+    vertical-align: top;
+    word-break: break-word;
+  }
+  th {
+    background: #0f172a;
+    color: #cbd5e1;
+    font-weight: 700;
+    position: sticky;
+    top: 0;
+  }
+  tr.clickable { cursor: pointer; }
+  tr.clickable:hover { background: rgba(56, 189, 248, 0.10); }
+  tr.clickable.selected { background: rgba(245, 158, 11, 0.16); }
+  .table-wrap { width: 100%; overflow-x: auto; }
+  .timeline { display: flex; flex-direction: column; gap: 8px; }
+  .tl-item {
+    display: grid;
+    grid-template-columns: 78px minmax(0, 1fr);
+    gap: 8px;
+    font-size: 12px;
+    padding-bottom: 7px;
+    border-bottom: 1px dashed rgba(148,163,184,0.18);
+  }
+  .tl-time { font-weight: 700; color: var(--amber); font-variant-numeric: tabular-nums; }
+  .slider-box {
+    background: #0f172a;
+    border: 1px solid var(--bd);
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  input[type="range"] { width: 100%; accent-color: var(--amber); cursor: pointer; }
+  .val-output {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .chip {
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--bd);
+    background: #0f172a;
+    color: var(--muted);
+  }
+  .chip.active { background: var(--amber); color: #0b1120; border-color: var(--amber); }
+  .search-input {
+    flex: 1 1 180px;
+    min-width: 150px;
+    background: #0f172a;
+    border: 1px solid var(--bd);
+    color: var(--txt);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12.5px;
+  }
+  .detail-box {
+    background: #0f172a;
+    border: 1px solid var(--bd);
+    border-left: 4px solid var(--amber);
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 12.8px;
+  }
+  .light-card {
+    border-radius: 10px;
+    padding: 11px 12px;
+    border: 1px solid var(--bd);
+    background: #0f172a;
+  }
+  .light-green { border-left: 4px solid var(--green); }
+  .light-amber { border-left: 4px solid var(--amber); }
+  .light-red { border-left: 4px solid var(--red); }
+  .light-card h3 { margin: 0 0 4px; font-size: 13.5px; }
+  .light-card p { margin: 0; font-size: 12.2px; color: #cbd5e1; }
+  .footer {
+    font-size: 11.5px;
+    color: var(--muted);
+    text-align: center;
+    padding-top: 8px;
+    border-top: 1px solid rgba(148,163,184,0.16);
+  }
+  .svg-wrap {
+    background: #0b1222;
+    border: 1px solid var(--bd);
+    border-radius: 10px;
+    padding: 8px;
+    width: 100%;
+  }
+  @media (max-width: 1100px) {
+    .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .step-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .glossary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .quote-list, .quote-actors, .versus-grid, .t1-bottom, .grid-3, .grid-2, .grid-2-wide { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 680px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tabs { grid-template-columns: minmax(0, 1fr); }
+    .step-grid, .glossary-grid, .mini-grid, .val-output { grid-template-columns: minmax(0, 1fr); }
+    .app-shell { padding: 10px 10px 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="top-row">
+      <div class="brand">
+        <div class="eyebrow">FLAGSHIP DECISION WAR-ROOM｜2026-12-21 10:43（台北）一手紅隊即時更新版</div>
+        <h1>輝達六字開嗆 Anthropic × #DeClaude 抵制潮 × $ANT 多空戰情室</h1>
+        <p>白話拆解 Anthropic 封鎖預訓練研究引爆的 #DeClaude 抵制潮、輝達六字暗諷背後的算力商戰，以及 $ANT 今晚納入納指 100 的多空對決</p>
+      </div>
+      <div class="top-actions">
+        <span class="verdict-pill">總裁示：週一忌情緒裸空，盯 $137.50 與 1–2 月解禁</span>
+        <button class="btn btn-primary" type="button" id="toggleAudioBtn">🎧 收聽白話 Podcast</button>
+        <a class="btn" href="./brief.pdf" target="_blank" rel="noopener">📄 開啟三頁戰情 PDF</a>
+      </div>
+
+      <div class="mini-box" style="border-left: 4px solid var(--amber); background: rgba(245,158,11,0.08); padding: 11px 13px;">
+        <div class="lbl" style="color:#fcd34d; font-weight:800; font-size:12.5px;">🔍 紅隊快查｜微軟執行長「納德拉」真的也加入反對了嗎？（截至 12/21 10:43）</div>
+        <div style="font-size:12.4px; color:#f1f5f9; margin-top:4px; line-height:1.6;">
+          <strong>真相：沒有點名反對 Anthropic 或喊 #DeClaude，但釋出強烈「去單一依賴」訊號。</strong> 納德拉於台北 12/20 23:36 在 X 分享長文《火的不對稱性與網路安全的新物理學》，回應摩根大通 CEO 稱向 AI 實驗室買防禦像「跟縱火犯買滅火器」；他警告前沿 AI 每次升級恐對世界課徵<strong>「永久稅」</strong>，呼籲實驗室給防禦者早期存取權，並強調防禦系統<strong>應混用多家族模型、不要押注單一家族</strong>。由於微軟既是 Anthropic 金主（承諾最高 $50 億）又正面承受 Claude Code 衝擊 VS Code，此文被社群解讀為微妙張力。<br>
+          <strong>其他巨頭動向：</strong>截至 10:43，OpenAI（Sam Altman）、Google（Pichai / Hassabis）、Meta（Zuckerberg）與 Anthropic（Dario Amodei）均<strong>尚未親自點名回應</strong>。
+        </div>
+      </div>
+    </div>
+
+    <div class="audio-drawer" id="audioDrawer">
+      <div class="audio-meta"><strong>小晨 × 小宇 雙人白話 Podcast</strong>｜-16 LUFS 標準化｜2026-12-21 早盤實盤更新</div>
+      <audio controls preload="none" id="podcastAudio">
+        <source src="./podcast.mp3" type="audio/mpeg">
+        <source src="./每日投資科技筆記_2026-12-21_輝達六字開嗆Anthropic與ANT能不能空.mp3" type="audio/mpeg">
+        您的瀏覽器不支援音檔播放。
+      </audio>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">ANT 週五現貨收盤</div>
+        <div class="kpi-val text-green">$155.07 <span style="font-size:12px">+12.78%</span></div>
+        <div class="kpi-sub">爆量 5.64 億股｜盤後 $153.91</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">xyz:ANT 週末永續合約</div>
+        <div class="kpi-val text-red">$151.07 <span style="font-size:12px">-2.58%</span></div>
+        <div class="kpi-sub">資金費率翻負 -30.6%/年｜成交 $1.31 億</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">the-shop/mitnc 星數</div>
+        <div class="kpi-val text-amber">13,356 ★</div>
+        <div class="kpi-sub">較凌晨 +3,537 (+36%)｜355 Fork</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">原公告 / 輝達瀏覽</div>
+        <div class="kpi-val text-blue">2,310萬 / 288萬</div>
+        <div class="kpi-sub">輝達 4.75 萬讚，逾原貼 3 倍</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">2027/1–2 月三批解禁</div>
+        <div class="kpi-val text-red">10.09 億股</div>
+        <div class="kpi-sub">約等於現有 9.8 億流通盤 103%</div>
+      </div>
+
+      <div class="mini-box" style="border-left: 4px solid var(--amber); background: rgba(245,158,11,0.08); padding: 11px 13px;">
+        <div class="lbl" style="color:#fcd34d; font-weight:800; font-size:12.5px;">🔍 紅隊快查｜微軟執行長「納德拉」真的也加入反對了嗎？（截至 12/21 10:43）</div>
+        <div style="font-size:12.4px; color:#f1f5f9; margin-top:4px; line-height:1.6;">
+          <strong>真相：沒有點名反對 Anthropic 或喊 #DeClaude，但釋出強烈「去單一依賴」訊號。</strong> 納德拉於台北 12/20 23:36 在 X 分享長文《火的不對稱性與網路安全的新物理學》，回應摩根大通 CEO 稱向 AI 實驗室買防禦像「跟縱火犯買滅火器」；他警告前沿 AI 每次升級恐對世界課徵<strong>「永久稅」</strong>，呼籲實驗室給防禦者早期存取權，並強調防禦系統<strong>應混用多家族模型、不要押注單一家族</strong>。由於微軟既是 Anthropic 金主（承諾最高 $50 億）又正面承受 Claude Code 衝擊 VS Code，此文被社群解讀為微妙張力。<br>
+          <strong>其他巨頭動向：</strong>截至 10:43，OpenAI（Sam Altman）、Google（Pichai / Hassabis）、Meta（Zuckerberg）與 Anthropic（Dario Amodei）均<strong>尚未親自點名回應</strong>。
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="戰情室分頁">
+    <button class="tab-btn active" type="button" data-tab="t1">01｜30秒看懂事件全貌與最新實盤</button>
+    <button class="tab-btn" type="button" data-tab="t2">02｜$ANT 動態估值滑桿＆籌碼對帳</button>
+    <button class="tab-btn" type="button" data-tab="t3">03｜全網關鍵人物＆供應鏈查核器</button>
+    <button class="tab-btn" type="button" data-tab="t4">04｜週一三燈風控＆[A][B][C]證據表</button>
+  </nav>
+
+  <!-- TAB 1 -->
+  <section class="panel t1-layout active" id="t1">
+    <div class="story-hero">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid rgba(148,163,184,0.2); padding-bottom:8px;">
+        <h2 style="margin:0; font-size:18px; color:#f8fafc;">30 秒看懂整件事：從一篇安全公告燒成全網抵制潮</h2>
+        <span class="badge b-amber">2026-12-21 10:43 台北時間即時更新</span>
+      </div>
+      <p class="story-lead">
+        <strong>一句話講完：</strong>Anthropic 宣布下一代 Claude 將封鎖外部用戶拿來做 <strong>LLM 預訓練研究</strong>，卻明文保留<strong>「自家內部模型不受限」</strong>，又自爆 6 月曾偷偷降智，惹怒整個矽谷與開源研究圈；連投資它百億美元的金主輝達都罕見發六個字暗諷。這場風暴剛好撞上 Anthropic 股票（<strong>$ANT</strong>）今晚（12/21）納入納斯達克 100 指數，引爆「社群炎上 vs 被動買盤」的多空硬碰硬。
+      </p>
+
+      <div class="step-grid">
+        <div class="step-card s-red">
+          <div class="step-tag">STEP 1｜導火線（12/19 10:49）</div>
+          <h3>封鎖外部 AI 預訓練，自爆 6 月偷降智</h3>
+          <p>Anthropic 共同創辦人 Sam McCandlish 發布政策，宣布下一代 Opus 起<strong>全面封鎖 LLM 預訓練研究</strong>（資料、分詞器、架構、優化器、scaling，不分模型大小）。同時首度承認今年 <strong>6 月 Fable 5 曾「未告知就暗中降智」</strong>，11 月 Fable 5.2 起也刻意壓慢公開模型在 AI 研發上的進步。</p>
+          <div class="step-meta">原貼文瀏覽破 2,310 萬｜回覆 1.1 萬則</div>
+        </div>
+
+        <div class="step-card s-amber">
+          <div class="step-tag">STEP 2｜引爆點（公然雙重標準）</div>
+          <h3>「只准自己練功，不准別人用」</h3>
+          <p>公告白紙黑字寫下 <strong>「Our internal research models do not have these limits（我們自家研究模型不受限）」</strong>，並呼籲政府立法要求所有前沿對手接受 60～90 天審查等待期。批評者痛批這是靠過去開源科學成果做大後<strong>「過河拆橋、把梯子抽走」</strong>，把打壓競爭對手包裝成 AI 安全。</p>
+          <div class="step-meta">爭議焦點不是漲價或封號，而是「雙標」</div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-tag">STEP 3｜全網反撲 × 輝達開嗆</div>
+          <h3>楊立昆帶頭抵制，輝達六字暗諷</h3>
+          <p>開發者 <strong>Eric Hartford</strong> 首喊 <strong>#BoycottAnthropic</strong>，楊立昆喊出 <strong>#DeClaude</strong>（三天破 1.31 萬則）；<strong>Thomas Wolf、Beff Jezos、Emad Mostaque、史丹佛教授群</strong>相繼加入，<strong>David Sacks</strong> 今早再補刀「應關門而非立法保護壟斷」。百億金主輝達 <strong>@NVIDIAAI</strong> 發六字暗諷；<strong>微軟 CEO 納德拉</strong>亦發資安長文呼籲「別依賴單一模型家族」，引發社群熱烈對照。</p>
+          <div class="step-meta">MITNC 飆至 13,356 ★｜輝達 4.75 萬讚</div>
+        </div>
+
+        <div class="step-card s-green">
+          <div class="step-tag">STEP 4｜燒向股市 × 今早 10:43 最新實況</div>
+          <h3>費率大翻負，全場大漲唯獨 ANT 獨弱</h3>
+          <p>Anthropic 剛於 11/19 上市（代號 <strong>$ANT</strong>，週五收 <strong>$155.07</strong>）。<strong>截至 10:43 官網仍零新聲明</strong>；<strong>xyz:ANT 報 $151.07 (-2.58%)</strong> 且<strong>資金費率急轉翻負至年化 -30.6%</strong>！反觀 <strong>xyz:MSFT +1.13%</strong>、<strong>NQ=F 飆 28,163</strong>，<strong>台股盤中更大漲逾 1,131 點衝破 39,568 點（台積電 2,195 元）</strong>，凸顯抵制壓力高度集中在 ANT 單一標的。</p>
+          <div class="step-meta">今晚 22:30 納指 100 生效｜盯 $150 與 $137.5</div>
+        </div>
+      </div>
+
+      <div class="versus-grid">
+        <div class="versus-card v-left">
+          <h3 class="text-red">為什麼大家這麼氣？（抵制方 × 輝達邏輯）</h3>
+          <ul>
+            <li><strong>信任徹底破產：</strong>6 月隱形降智前科＋11 月暗中限速＋本次內部豁免，讓開發者認為官方「言行不一」。</li>
+            <li><strong>誤傷正當研究：</strong>過去護欄波及範圍過大（馬斯克舉例 Epic 執行長 Tim Sweeney 做數學研究被停權），學界憂心工具隨時變卦。</li>
+            <li><strong>輝達的商業算盤：</strong>身為「賣鏟子軍火商」，開源百花齊放才能讓通用 GPU 需求最大化；若研究能力鎖死在單一巨頭手裡，潛在客戶反而變窄。</li>
+          </ul>
+        </div>
+        <div class="versus-card v-right">
+          <h3 class="text-blue">Anthropic 怎麼辯護？華爾街為何還沒崩？（反方 × 基本面）</h3>
+          <ul>
+            <li><strong>安全防禦論述：</strong>憂心 AI 找到「算力倍增器」（同算力做更強模型），演算法一旦外流無法收回；公司也有自願延後預訓練 6 週與設 14 天等待期。</li>
+            <li><strong>B2B 護城河暫未鬆動：</strong>本次封鎖不影響日常寫程式與金融防詐，前五大企業客戶占營收約 25%；社群退訂尚未轉化為具名企業合約流失。</li>
+            <li><strong>信用市場尚未亮燈：</strong>高收益債利差 HY OAS 仍收窄至 <strong>3.71%</strong>，且今晚有 Nasdaq-100 機械性買盤，短線未必立刻重挫。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote-spotlight">
+      <h2>
+        <span>🔥 場外神比喻｜摩根大通 CEO × 微軟 CEO：「跟縱火犯買滅火器」完整中英原文</span>
+        <span class="badge b-amber">紅隊查核：未點名 Anthropic，但直指高毛利痛點</span>
+      </h2>
+
+      <div class="quote-actors">
+        <div class="q-actor qa-red">
+          <div class="qa-name">傑米・戴蒙 Jamie Dimon</div>
+          <div class="qa-role">摩根大通（JPMorgan Chase）CEO｜全美資產最大銀行掌門人</div>
+          <div class="qa-view"><strong>核心觀點：</strong>先前直言 Anthropic Mythos 等前沿模型推出後 AI 資安風險暴增 10 倍，痛批銀行付錢向 AI 實驗室買防禦工具，就像「跟縱火犯買滅火器」。</div>
+        </div>
+        <div class="q-actor qa-blue">
+          <div class="qa-name">薩提亞・納德拉 Satya Nadella</div>
+          <div class="qa-role">微軟（Microsoft）CEO｜全球雲端與企業軟體巨頭掌舵者</div>
+          <div class="qa-view"><strong>核心觀點：</strong>12/20 撰文《火的不對稱性》公開呼應戴蒙不滿（未點名 Anthropic）；雖承諾投資最高 $50 億，仍明確主張「擺脫單一模型家族、以算力成本價提供防禦」。</div>
+        </div>
+      </div>
+
+      <div class="quote-list">
+        <div class="q-card">
+          <div class="q-label">01｜神比喻與反思（Opening Quote）</div>
+          <div class="q-en">“Jamie Dimon recently compared paying frontier AI labs for cyber defense to ‘buying a fire extinguisher from the arsonists.’ I’ve been reflecting on that, and I understand his frustration. In fact, it gets at one of my biggest concerns: As AI advances, are we breaking more things than we’re building?”</div>
+          <div class="q-zh">傑米・戴蒙最近把「付錢給前沿 AI 實驗室買資安防禦」比喻成「跟縱火犯買滅火器」。我一直在反思這句話，也完全理解他的不滿。事實上，這正好戳中我最大的擔憂之一：隨著 AI 不斷進步，我們是不是正在破壞比我們建造的還多的東西？</div>
+        </div>
+        <div class="q-card">
+          <div class="q-label">02｜全球「永久稅」警告（Permanent Tax）</div>
+          <div class="q-en">“Left unchecked, every advance in AI capability raises what everyone else has to spend on defense, imposing a permanent tax on the world.”</div>
+          <div class="q-zh">如果放任不管，AI 能力每往前進一步，都會拉高其他所有人的防禦支出，等於對全世界徵收一筆「永久稅」。</div>
+        </div>
+        <div class="q-card">
+          <div class="q-label">03｜去單一家族 × 算力成本價補刀（Cost of Compute）</div>
+          <div class="q-en">“That means building model systems that break free from any single model family... Just imagine if we had a cyber model system that could orchestrate and use all leading frontier models and was priced at the cost of compute (vs. tokens with high margins) for all defenders across the economy!”</div>
+          <div class="q-zh">這代表我們要打造擺脫任何單一模型家族的系統……想像一下，如果有一套能調度所有前沿模型的資安防禦系統，而且是按「算力成本價」——而不是「高毛利 Token 價格」——賣給全經濟體的防禦者！</div>
+        </div>
+      </div>
+
+      <div class="mini-box" style="border-left: 4px solid var(--blue); font-size:12.2px; color:#e2e8f0; line-height:1.58;">
+        <strong>一句話看懂門道：</strong>戴蒙先酸前沿實驗室「又放火（挖系統漏洞）又賣滅火器（收防禦費）」，納德拉馬上順勢補刀「滅火器不該賣暴利，也別只綁死單一模型家族」。<strong>其他巨頭動向（至 10:43）：</strong>OpenAI（Sam Altman）、Google（Pichai / Hassabis）、Meta（Zuckerberg）與 Anthropic（Dario Amodei）均仍未親自點名表態。｜原文出處：<code>snscratchpad.com/posts/the-asymmetry-of-fire/</code>（2026-12-20）
+      </div>
+    </div>
+
+    <div class="glossary-card">
+      <h2>本事件必懂 8 大關鍵名詞白話辭典 <span class="badge b-blue">一秒看懂中英文術語</span></h2>
+      <div class="glossary-grid">
+        <div class="gloss-item">
+          <div class="gloss-term">#BoycottAnthropic</div>
+          <div class="gloss-zh">抵制 Anthropic 行動標籤</div>
+          <div class="gloss-desc">公告後 30 分鐘由開源開發者 Eric Hartford 率先喊出的抵制口號（8 小時原創文由 5 則暴增至 96 則，與 #DeClaude 合計衝破 1.31 萬則討論），訴求取消訂閱與集體反制。</div>
+        </div>
+        <div class="gloss-item">
+          <div class="gloss-term">#DeClaude</div>
+          <div class="gloss-zh">去 Claude 化運動</div>
+          <div class="gloss-desc">由 Alex Cheema 提出、圖靈獎得主楊立昆喊出「Time to declaude 💯」引爆的主標語，指把 Claude 移出個人與團隊工具鏈（亦衍生出 <strong>#Clexit</strong> 標籤）；另同名迷因幣 <strong>$DECLAUDE</strong> 屬投機炒作噪音。</div>
+        </div>
+        <div class="gloss-item">
+          <div class="gloss-term">MIT + NO CLAUDE</div>
+          <div class="gloss-zh">MITNC-1.0 排他抗議授權</div>
+          <div class="gloss-desc">GitHub（<code>the-shop/mitnc</code>）推出的授權，保留 MIT 自由商用但明文排除 Anthropic、爬蟲與內部模型使用。星數已破 <strong>13,356 顆</strong>，但因違反 OSI §5 非歧視原則，未屬正式開源授權。</div>
+        </div>
+        <div class="gloss-item">
+          <div class="gloss-term">LLM 預訓練研究</div>
+          <div class="gloss-zh">Pretraining（模型地基研發）</div>
+          <div class="gloss-desc">從零打造大型語言模型的核心研究，含訓練資料、分詞器（tokenizer）、架構、優化器與縮放率（scaling）。下一代 Opus 封鎖外部做這類研究，但不影響寫程式與金融防詐。</div>
+        </div>
+        <div class="gloss-item">
+          <div class="gloss-term">算力倍增器</div>
+          <div class="gloss-zh">Compute Multipliers</div>
+          <div class="gloss-desc">Anthropic 封鎖外部的官方核心理由：指「用同樣硬體算力，靠演算法突破做出強數倍的模型」。出口管制管得了晶片，卻管不住外流的演算法點子，因此決定對外設限。</div>
+        </div>
+        <div class="gloss-item">
+          <div class="gloss-term">抽梯子 / 過河拆橋</div>
+          <div class="gloss-zh">Ladder-Pulling</div>
+          <div class="gloss-desc">創投與開源圈對本次政策的核心定性：Anthropic 借用學界多年公開研究成果壯大後，卻透過「對外封鎖、對內豁免」加上呼籲立法設審查期，把後來者爬上來的梯子抽走。</div>
+        </div>
+        <div class="gloss-item">
+          <div class="gloss-term">$ANT vs xyz:ANT</div>
+          <div class="gloss-zh">美股現貨 vs 24/7 永續合約</div>
+          <div class="gloss-desc"><strong>$ANT</strong> 是 Anthropic 在 Nasdaq 的上市代號（11/19 以 $83 上市，週五收 $155.07、市值破 2 兆，今晚納指 100 生效）；<strong>xyz:ANT</strong> 是 Hyperliquid 24 小時交易的加密永續合約，10:43 跌至 <strong>$151.07 (-2.58%)</strong> 且費率翻負。</div>
+        </div>
+        <div class="gloss-item">
+          <div class="gloss-term">閉鎖期解禁 &amp; HY OAS</div>
+          <div class="gloss-zh">Lock-up 賣壓 &amp; 信用利差</div>
+          <div class="gloss-desc"><strong>閉鎖期解禁</strong>指內部人與創投持股到期可售（明年 1–2 月三批合計 <strong>10.09 億股</strong>，約等於現有流通盤）；<strong>HY OAS</strong> 為美國高收益債利差（目前 3.71% 收窄），用來觀察債市有無恐慌。</div>
+        </div>
+      </div>
+
+      <div class="mini-box" style="border-left: 4px solid var(--amber); background: rgba(245,158,11,0.08); padding: 11px 13px;">
+        <div class="lbl" style="color:#fcd34d; font-weight:800; font-size:12.5px;">🔍 紅隊快查｜微軟執行長「納德拉」真的也加入反對了嗎？（截至 12/21 10:43）</div>
+        <div style="font-size:12.4px; color:#f1f5f9; margin-top:4px; line-height:1.6;">
+          <strong>真相：沒有點名反對 Anthropic 或喊 #DeClaude，但釋出強烈「去單一依賴」訊號。</strong> 納德拉於台北 12/20 23:36 在 X 分享長文《火的不對稱性與網路安全的新物理學》，回應摩根大通 CEO 稱向 AI 實驗室買防禦像「跟縱火犯買滅火器」；他警告前沿 AI 每次升級恐對世界課徵<strong>「永久稅」</strong>，呼籲實驗室給防禦者早期存取權，並強調防禦系統<strong>應混用多家族模型、不要押注單一家族</strong>。由於微軟既是 Anthropic 金主（承諾最高 $50 億）又正面承受 Claude Code 衝擊 VS Code，此文被社群解讀為微妙張力。<br>
+          <strong>其他巨頭動向：</strong>截至 10:43，OpenAI（Sam Altman）、Google（Pichai / Hassabis）、Meta（Zuckerberg）與 Anthropic（Dario Amodei）均<strong>尚未親自點名回應</strong>。
+        </div>
+      </div>
+    </div>
+
+    <div class="t1-bottom">
+      <div class="col-stack">
+        <div class="card">
+          <h2>ANT 近 5 日現貨＋週末永續價格軌跡 <span class="badge b-red">測試 $150 防守</span></h2>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 460 225" width="100%" aria-label="ANT 價格路徑圖">
+              <defs>
+                <linearGradient id="areaG" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32"/>
+                  <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.02"/>
+                </linearGradient>
+              </defs>
+              <line x1="48" y1="24" x2="442" y2="24" stroke="#24324d" stroke-dasharray="3,3"/>
+              <line x1="48" y1="68" x2="442" y2="68" stroke="#f59e0b" stroke-dasharray="4,3"/>
+              <line x1="48" y1="122" x2="442" y2="122" stroke="#f43f5e" stroke-dasharray="4,3"/>
+              <line x1="48" y1="149" x2="442" y2="149" stroke="#64748b" stroke-dasharray="2,3"/>
+              <line x1="48" y1="184" x2="442" y2="184" stroke="#24324d"/>
+              <text x="42" y="28" text-anchor="end" fill="#94a3b8" font-size="10">$160</text>
+              <text x="42" y="72" text-anchor="end" fill="#fbbf24" font-size="10">$150</text>
+              <text x="42" y="126" text-anchor="end" fill="#fb7185" font-size="10">$137.5</text>
+              <text x="42" y="153" text-anchor="end" fill="#94a3b8" font-size="10">$131.4</text>
+              <text x="42" y="188" text-anchor="end" fill="#94a3b8" font-size="10">$123</text>
+              <text x="440" y="63" text-anchor="end" fill="#fbbf24" font-size="9.5">短線防守 $150</text>
+              <text x="440" y="117" text-anchor="end" fill="#fb7185" font-size="9.5">多空分水嶺 $137.5</text>
+              <path d="M68,183 L138,157 L208,148 L278,122 L348,45 L348,184 L68,184 Z" fill="url(#areaG)"/>
+              <polyline points="68,183 138,157 208,148 278,122 348,45" fill="none" stroke="#38bdf8" stroke-width="2.8" stroke-linejoin="round"/>
+              <line x1="348" y1="45" x2="418" y2="63" stroke="#f43f5e" stroke-width="2.8" stroke-dasharray="5,3"/>
+              <circle cx="68" cy="183" r="4" fill="#38bdf8"/>
+              <circle cx="138" cy="157" r="4" fill="#38bdf8"/>
+              <circle cx="208" cy="148" r="4" fill="#38bdf8"/>
+              <circle cx="278" cy="122" r="4.5" fill="#fbbf24"/>
+              <circle cx="348" cy="45" r="5" fill="#10b981"/>
+              <circle cx="418" cy="63" r="5" fill="#f43f5e"/>
+              <text x="68" y="175" text-anchor="middle" fill="#e2e8f0" font-size="9.5">$123.2</text>
+              <text x="138" y="149" text-anchor="middle" fill="#e2e8f0" font-size="9.5">$129.2</text>
+              <text x="208" y="140" text-anchor="middle" fill="#e2e8f0" font-size="9.5">$131.4</text>
+              <text x="278" y="114" text-anchor="middle" fill="#fbbf24" font-size="9.5" font-weight="bold">$137.5</text>
+              <text x="348" y="34" text-anchor="middle" fill="#34d399" font-size="10.5" font-weight="bold">$155.07</text>
+              <text x="418" y="52" text-anchor="middle" fill="#fb7185" font-size="10.5" font-weight="bold">$151.07</text>
+              <text x="68" y="203" text-anchor="middle" fill="#94a3b8" font-size="10">12/14</text>
+              <text x="138" y="203" text-anchor="middle" fill="#94a3b8" font-size="10">12/15</text>
+              <text x="208" y="203" text-anchor="middle" fill="#94a3b8" font-size="10">12/16</text>
+              <text x="278" y="203" text-anchor="middle" fill="#94a3b8" font-size="10">12/17</text>
+              <text x="348" y="203" text-anchor="middle" fill="#34d399" font-size="10">12/18 現貨</text>
+              <text x="418" y="203" text-anchor="middle" fill="#fb7185" font-size="10">12/21 永續</text>
+              <text x="245" y="219" text-anchor="middle" fill="#64748b" font-size="9.5">藍線：Nasdaq 現貨收盤（Yahoo Finance）｜紅虛線：Hyperliquid xyz:ANT 24/7 標記價</text>
+            </svg>
+          </div>
+          <div class="mini-grid">
+            <div class="mini-box">
+              <div class="lbl">xyz:NVDA / xyz:MSFT</div>
+              <div class="val text-green">$140.00 / $457.28</div>
+              <div class="sub">MSFT +1.13%｜NVDA 費率轉正</div>
+            </div>
+            <div class="mini-box">
+              <div class="lbl">NQ=F / 台股 12/21 盤中</div>
+              <div class="val text-green">28,163 / 39,568</div>
+              <div class="sub">台股 +1,131 點 (+2.94%)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>債市信用利差雷達 <span class="badge b-green">系統風險未亮紅燈</span></h2>
+          <div class="mini-grid">
+            <div class="mini-box">
+              <div class="lbl">美國高收益債 HY OAS</div>
+              <div class="val text-green">3.71% (-20bp)</div>
+              <div class="sub">12/17 收窄，離 4% 警戒仍遠</div>
+            </div>
+            <div class="mini-box">
+              <div class="lbl">投資級債 IG OAS</div>
+              <div class="val text-green">0.99%</div>
+              <div class="sub">12/15–16 為 1.03%</div>
+            </div>
+          </div>
+          <div class="mini-box">
+            <div class="lbl">Hyperscaler AI 基建債利差（AIR 12/11）</div>
+            <div class="val text-amber">較一般 IG 債寬約 +75bp</div>
+            <div class="sub">風險集中於「舉債蓋資料中心」對手方，尚未擴散至整體債市；仍須持續追蹤。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>48 小時 → 12/21 早盤事件完整時間軸 <span class="badge b-blue">台北時間</span></h2>
+        <div class="timeline">
+          <div class="tl-item"><span class="tl-time">12/18 05:00</span><span>ANT 收盤 $155.07（+12.78%，爆量 5.64 億股），盤後 $153.91；政策尚未公布。</span></div>
+          <div class="tl-item"><span class="tl-time">12/19 10:49</span><span>@Sam_McCandlish 發布護欄公告，明文封鎖外部 LLM 預訓練研究但內部不受限，並承認 6 月暗中降智。</span></div>
+          <div class="tl-item"><span class="tl-time">12/19 12:58</span><span>@elonmusk 回覆批護欄波及範圍過大，舉 Tim Sweeney 數學研究停權為例。</span></div>
+          <div class="tl-item"><span class="tl-time">12/19 14:44</span><span>Hugging Face 執行長批「非常糟糕的決定，加速極端權力集中」。</span></div>
+          <div class="tl-item"><span class="tl-time">12/19 21:24</span><span>GitHub 儲存庫 <strong>the-shop/mitnc</strong>（MIT + NO CLAUDE）正式上線。</span></div>
+          <div class="tl-item"><span class="tl-time">12/19 22:30</span><span>圖靈獎得主 @ylecun 喊「Time to declaude 💯」，標籤單日破 4,114 則。</span></div>
+          <div class="tl-item"><span class="tl-time">12/20 09:18</span><span>@NVIDIAAI 貼「Trying to restrict research confuses us.」附黃仁勳 3 月舊訪談，3 小時讚數反超原公告。</span></div>
+          <div class="tl-item"><span class="tl-time">12/20 13:25</span><span>@elonmusk 回覆輝達「Good point」；隨後 David Sacks、Tim Sweeney 火力全開。</span></div>
+          <div class="tl-item"><span class="tl-time">12/20 23:36</span><span><strong>微軟 CEO 納德拉</strong>分享長文《火的不對稱性》，稱 AI 升級恐成「永久稅」，籲防禦<strong>別押注單一模型家族</strong>（未點名 Anthropic）。</span></div>
+          <div class="tl-item"><span class="tl-time">12/21 00:32</span><span>the-shop/mitnc 達 9,819 星；xyz:ANT 約 $153.45（微跌 0.4%–1%）。</span></div>
+          <div class="tl-item"><span class="tl-time text-red">12/21 10:43</span><span><strong>最新實測：</strong>官網仍 0 新聲明；mitnc 衝 <strong>13,356 星</strong>；Sacks 再轟「應關門而非立法保護壟斷」；xyz:ANT 報 <strong>$151.07 且費率急翻負年化 -30.6%</strong>；台股盤中飆破 <strong>39,568 點</strong>。</span></div>
+          <div class="tl-item"><span class="tl-time text-green">12/21 22:30</span><span>（預定）美股開盤，ANT 正式納入 Nasdaq-100（取代 CoreWeave）＆ FTSE 全球指數。</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>紅隊事實查核：看穿網路誇大與舊報告落差 <span class="badge b-amber">核心糾錯</span></h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>核對項目</th>
+                <th>舊稿分歧 / 盲點</th>
+                <th>紅隊核實基準（等級）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>算力承諾總額</strong></td>
+                <td>舊稿引 10 月洩漏版寫 <strong>$5,180 億</strong></td>
+                <td>S-1/A 招股書口徑約 <strong>$9,009 億</strong>（12M 到期 $707 億）[B]</td>
+              </tr>
+              <tr>
+                <td><strong>2027/1–2 月解禁</strong></td>
+                <td>某稿漏算 1/5 批次，誤寫 7.06 億股</td>
+                <td>1/5+1/19+2/2 合計 <strong>10.09 億股</strong>（流通盤 103%）[B]</td>
+              </tr>
+              <tr>
+                <td><strong>原貼文瀏覽數</strong></td>
+                <td>分散在 1,200 萬～2,090 萬或待查</td>
+                <td>X API 實測 <strong>2,310 萬</strong>；輝達 288.1 萬 / 4.75 萬讚 [A]</td>
+              </tr>
+              <tr>
+                <td><strong>輿情含水量</strong></td>
+                <td>稱「整個 AI 圈槓上」、未濾喊單</td>
+                <td>5,354 則中 <strong>74.5% 轉推</strong>；原創 <strong>27.6% 為迷因幣</strong> [B]</td>
+              </tr>
+              <tr>
+                <td><strong>那指被動買盤</strong></td>
+                <td>估算跨 $60 億、$127 億至 $187 億</td>
+                <td>JPM 估 <strong>$127 億</strong>；週五爆量 5.64 億股已提前反應 [A/B]</td>
+              </tr>
+              <tr>
+                <td><strong>借券斷券傳聞</strong></td>
+                <td>AI 農場文稱券商全面斷券</td>
+                <td>12/20 費率約 <strong>0.35%</strong>、空單占流通股 <strong>1.86%</strong> [A/B]</td>
+              </tr>
+              <tr>
+                <td><strong>MITNC-1.0 效力</strong></td>
+                <td>暗示已形成實質法律封殺</td>
+                <td>違反 OSI §5 非歧視條款，屬抗議協議未經法院檢驗 [A]</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="mini-box" style="border-left: 4px solid var(--blue); font-size:12px; color:#e2e8f0;">
+          <strong>下一步往哪看？</strong>點上方 <strong>02</strong> 試算不同營收與倍數下的合理價、點 <strong>03</strong> 篩選所有人物與台股供應鏈原話、點 <strong>04</strong> 看今晚開盤三燈認錯線。
+        </div>
+      </div>
+
+      <div class="mini-box" style="border-left: 4px solid var(--amber); background: rgba(245,158,11,0.08); padding: 11px 13px;">
+        <div class="lbl" style="color:#fcd34d; font-weight:800; font-size:12.5px;">🔍 紅隊快查｜微軟執行長「納德拉」真的也加入反對了嗎？（截至 12/21 10:43）</div>
+        <div style="font-size:12.4px; color:#f1f5f9; margin-top:4px; line-height:1.6;">
+          <strong>真相：沒有點名反對 Anthropic 或喊 #DeClaude，但釋出強烈「去單一依賴」訊號。</strong> 納德拉於台北 12/20 23:36 在 X 分享長文《火的不對稱性與網路安全的新物理學》，回應摩根大通 CEO 稱向 AI 實驗室買防禦像「跟縱火犯買滅火器」；他警告前沿 AI 每次升級恐對世界課徵<strong>「永久稅」</strong>，呼籲實驗室給防禦者早期存取權，並強調防禦系統<strong>應混用多家族模型、不要押注單一家族</strong>。由於微軟既是 Anthropic 金主（承諾最高 $50 億）又正面承受 Claude Code 衝擊 VS Code，此文被社群解讀為微妙張力。<br>
+          <strong>其他巨頭動向：</strong>截至 10:43，OpenAI（Sam Altman）、Google（Pichai / Hassabis）、Meta（Zuckerberg）與 Anthropic（Dario Amodei）均<strong>尚未親自點名回應</strong>。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2 -->
+  <section class="panel grid-2" id="t2">
+    <div class="card">
+      <h2>$ANT 動態估值敏感度模擬器 <span class="badge b-amber">即時拖曳試算</span></h2>
+      <p style="margin:0; font-size:12.5px; color:var(--muted);">
+        以稀釋後約 <strong>133 億股</strong>計算合理股價與較週五收盤 <strong>$155.07</strong> 的空間。拖曳滑桿觀察「營收放緩」或「監管反壟斷壓倍數」時的估值收縮幅度。
+      </p>
+      <div class="slider-box">
+        <div class="slider-head">
+          <span>假設 2027 年化營收規模（億美元）</span>
+          <span class="text-blue" id="revLabel">810 億美元</span>
+        </div>
+        <input type="range" id="revSlider" min="600" max="1600" step="10" value="810">
+        <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--muted);">
+          <span>悲觀放緩 600 億</span><span>現況 Run-rate 810 億</span><span>華爾街樂觀 1,550 億</span>
+        </div>
+      </div>
+
+      <div class="slider-box">
+        <div class="slider-head">
+          <span>市場給予市銷率倍數（P/S）</span>
+          <span class="text-amber" id="psLabel">25.0 倍</span>
+        </div>
+        <input type="range" id="psSlider" min="10" max="35" step="0.5" value="25">
+        <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--muted);">
+          <span>估值壓縮 10x</span><span>當前基準 25x</span><span>極端樂觀 35x</span>
+        </div>
+      </div>
+
+      <div class="val-output">
+        <div class="mini-box">
+          <div class="lbl">隱含總市值</div>
+          <div class="val text-blue" id="outCap">$2.03 兆</div>
+          <div class="sub">以 133 億股計</div>
+        </div>
+        <div class="mini-box">
+          <div class="lbl">對應每股合理價</div>
+          <div class="val" id="outPrice">$152.26</div>
+          <div class="sub">對照週五 $155.07</div>
+        </div>
+        <div class="mini-box">
+          <div class="lbl">潛在漲跌幅空間</div>
+          <div class="val text-red" id="outUpside">-1.8%</div>
+          <div class="sub" id="outTag">合理偏滿</div>
+        </div>
+      </div>
+
+      <div class="filter-bar" style="margin-top:4px;">
+        <button class="chip" type="button" data-preset="810,25">現況基準 (810億 / 25x)</button>
+        <button class="chip" type="button" data-preset="680,18">信任折價 (680億 / 18x)</button>
+        <button class="chip" type="button" data-preset="1550,18">2027 成長兌現 (1550億 / 18x)</button>
+        <button class="chip" type="button" data-preset="1000,14">增速放緩殺估值 (1000億 / 14x)</button>
+      </div>
+
+      <div class="mini-box" style="margin-top:4px;">
+        <div class="lbl">情境解讀（動態運算）</div>
+        <div id="outNarrative" style="font-size:12.5px; color:#e2e8f0; margin-top:4px;"></div>
+      </div>
+
+      <div class="mini-box" style="border-left: 4px solid var(--amber); background: rgba(245,158,11,0.08); padding: 11px 13px;">
+        <div class="lbl" style="color:#fcd34d; font-weight:800; font-size:12.5px;">🔍 紅隊快查｜微軟執行長「納德拉」真的也加入反對了嗎？（截至 12/21 10:43）</div>
+        <div style="font-size:12.4px; color:#f1f5f9; margin-top:4px; line-height:1.6;">
+          <strong>真相：沒有點名反對 Anthropic 或喊 #DeClaude，但釋出強烈「去單一依賴」訊號。</strong> 納德拉於台北 12/20 23:36 在 X 分享長文《火的不對稱性與網路安全的新物理學》，回應摩根大通 CEO 稱向 AI 實驗室買防禦像「跟縱火犯買滅火器」；他警告前沿 AI 每次升級恐對世界課徵<strong>「永久稅」</strong>，呼籲實驗室給防禦者早期存取權，並強調防禦系統<strong>應混用多家族模型、不要押注單一家族</strong>。由於微軟既是 Anthropic 金主（承諾最高 $50 億）又正面承受 Claude Code 衝擊 VS Code，此文被社群解讀為微妙張力。<br>
+          <strong>其他巨頭動向：</strong>截至 10:43，OpenAI（Sam Altman）、Google（Pichai / Hassabis）、Meta（Zuckerberg）與 Anthropic（Dario Amodei）均<strong>尚未親自點名回應</strong>。
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>籌碼、波動、解禁與財報紅黃綠燈對帳 <span class="badge b-blue">實盤基準</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>項目</th>
+              <th>核實數據</th>
+              <th>燈號</th>
+              <th>對多空含義</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Nasdaq-100 納入</td>
+              <td>12/21 開盤前生效；JPM 估 $127 億</td>
+              <td><span class="badge b-green">短多</span></td>
+              <td>機械性被動買盤撐盤，易防軋空</td>
+            </tr>
+            <tr>
+              <td>週五爆量預先反應</td>
+              <td>12/18 成交 5.64 億股（前日 4.16x）</td>
+              <td><span class="badge b-amber">中性</span></td>
+              <td>指數買盤可能已提前進場大半</td>
+            </tr>
+            <tr>
+              <td>2027/1–2 月解禁</td>
+              <td>01/05 3.03億、01/19 3.53億、02/02 3.53億</td>
+              <td><span class="badge b-red">長空</span></td>
+              <td>合計 10.09 億股，等於釋出 1 個流通盤</td>
+            </tr>
+            <tr>
+              <td>財報後與滿年解禁</td>
+              <td>FY26 財報後 ~17 億；5/17 ~30 億股</td>
+              <td><span class="badge b-red">長空</span></td>
+              <td>員工與早期創投成本遠低於 $155</td>
+            </tr>
+            <tr>
+              <td>算力剛性承諾</td>
+              <td>S-1/A 約 $9,009 億（12M 到期 $707 億）</td>
+              <td><span class="badge b-red">風險</span></td>
+              <td>前三季 OCF $66 億，高度依賴續融資</td>
+            </tr>
+            <tr>
+              <td>空單與借券費率</td>
+              <td>空單 1.099 億股（1.86%）；費率 0.35%</td>
+              <td><span class="badge b-amber">未擁擠</span></td>
+              <td>建立空單便宜，但下跌需新賣方</td>
+            </tr>
+            <tr>
+              <td>選擇權隱含波動</td>
+              <td>30 日 IV 77%–83.5%；P/C OI 1.12</td>
+              <td><span class="badge b-amber">偏貴</span></td>
+              <td>裸買 Put 時間價值損耗極高</td>
+            </tr>
+            <tr>
+              <td>營收增速變化</td>
+              <td>Q3 $169.6 億（QoQ 144% → 47%）</td>
+              <td><span class="badge b-amber">觀察</span></td>
+              <td>極高但邊際放緩；Q4 檢驗 35% 關卡</td>
+            </tr>
+            <tr>
+              <td>華爾街分析師評級</td>
+              <td>33 買進 / 4 持有 / 0 賣出；均價 $145–153</td>
+              <td><span class="badge b-green">偏多</span></td>
+              <td>現價已高於平均目標價 1%–7%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mini-box" style="border-left: 4px solid var(--amber); background: rgba(245,158,11,0.08); padding: 11px 13px;">
+        <div class="lbl" style="color:#fcd34d; font-weight:800; font-size:12.5px;">🔍 紅隊快查｜微軟執行長「納德拉」真的也加入反對了嗎？（截至 12/21 10:43）</div>
+        <div style="font-size:12.4px; color:#f1f5f9; margin-top:4px; line-height:1.6;">
+          <strong>真相：沒有點名反對 Anthropic 或喊 #DeClaude，但釋出強烈「去單一依賴」訊號。</strong> 納德拉於台北 12/20 23:36 在 X 分享長文《火的不對稱性與網路安全的新物理學》，回應摩根大通 CEO 稱向 AI 實驗室買防禦像「跟縱火犯買滅火器」；他警告前沿 AI 每次升級恐對世界課徵<strong>「永久稅」</strong>，呼籲實驗室給防禦者早期存取權，並強調防禦系統<strong>應混用多家族模型、不要押注單一家族</strong>。由於微軟既是 Anthropic 金主（承諾最高 $50 億）又正面承受 Claude Code 衝擊 VS Code，此文被社群解讀為微妙張力。<br>
+          <strong>其他巨頭動向：</strong>截至 10:43，OpenAI（Sam Altman）、Google（Pichai / Hassabis）、Meta（Zuckerberg）與 Anthropic（Dario Amodei）均<strong>尚未親自點名回應</strong>。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3 -->
+  <section class="panel grid-2-wide" id="t3">
+    <div class="card">
+      <h2>全網關鍵帳號、競爭陣營與台股供應鏈查核器 <span class="badge b-blue">點擊列看詳情</span></h2>
+      <div class="filter-bar">
+        <button class="chip active" type="button" data-cat="全部">全部</button>
+        <button class="chip" type="button" data-cat="輝達與晶片鏈">輝達與晶片鏈</button>
+        <button class="chip" type="button" data-cat="AI領袖與學術">AI領袖與學術</button>
+        <button class="chip" type="button" data-cat="資本與華府">資本與華府</button>
+        <button class="chip" type="button" data-cat="官方與緩頰">官方與緩頰</button>
+        <button class="chip" type="button" data-cat="開源授權與台股鏈">開源授權與台股鏈</button>
+        <input class="search-input" type="search" id="searchInput" placeholder="搜尋帳號、人物、台股代號或關鍵字...">
+      </div>
+      <div class="table-wrap" style="max-height:470px; overflow-y:auto;">
+        <table id="actorTable">
+          <thead>
+            <tr>
+              <th>帳號 / 標的</th>
+              <th>分類</th>
+              <th>立場</th>
+              <th>重點摘要</th>
+            </tr>
+          </thead>
+          <tbody id="actorTbody"></tbody>
+        </table>
+      </div>
+
+      <div class="mini-box" style="border-left: 4px solid var(--amber); background: rgba(245,158,11,0.08); padding: 11px 13px;">
+        <div class="lbl" style="color:#fcd34d; font-weight:800; font-size:12.5px;">🔍 紅隊快查｜微軟執行長「納德拉」真的也加入反對了嗎？（截至 12/21 10:43）</div>
+        <div style="font-size:12.4px; color:#f1f5f9; margin-top:4px; line-height:1.6;">
+          <strong>真相：沒有點名反對 Anthropic 或喊 #DeClaude，但釋出強烈「去單一依賴」訊號。</strong> 納德拉於台北 12/20 23:36 在 X 分享長文《火的不對稱性與網路安全的新物理學》，回應摩根大通 CEO 稱向 AI 實驗室買防禦像「跟縱火犯買滅火器」；他警告前沿 AI 每次升級恐對世界課徵<strong>「永久稅」</strong>，呼籲實驗室給防禦者早期存取權，並強調防禦系統<strong>應混用多家族模型、不要押注單一家族</strong>。由於微軟既是 Anthropic 金主（承諾最高 $50 億）又正面承受 Claude Code 衝擊 VS Code，此文被社群解讀為微妙張力。<br>
+          <strong>其他巨頭動向：</strong>截至 10:43，OpenAI（Sam Altman）、Google（Pichai / Hassabis）、Meta（Zuckerberg）與 Anthropic（Dario Amodei）均<strong>尚未親自點名回應</strong>。
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>深度情報卡片 <span class="badge b-amber" id="dBadge">一手核實</span></h2>
+      <div class="detail-box" id="detailBox">
+        <div style="font-size:15.5px; font-weight:800;" id="dName">@NVIDIAAI（輝達官方 AI 帳號）</div>
+        <div style="font-size:12px; color:var(--muted);" id="dRole">輝達官方｜12/20 09:18 台北時間</div>
+        <div><strong>原話／數據：</strong><span id="dQuote"></span></div>
+        <div><strong>互動聲量：</strong><span id="dMetric"></span></div>
+        <div><strong>商業動機與紅隊解讀：</strong><span id="dInsight"></span></div>
+        <div><strong>後續觀察指標：</strong><span id="dWatch"></span></div>
+      </div>
+
+      <div class="mini-box" style="border-left: 4px solid var(--amber); background: rgba(245,158,11,0.08); padding: 11px 13px;">
+        <div class="lbl" style="color:#fcd34d; font-weight:800; font-size:12.5px;">🔍 紅隊快查｜微軟執行長「納德拉」真的也加入反對了嗎？（截至 12/21 10:43）</div>
+        <div style="font-size:12.4px; color:#f1f5f9; margin-top:4px; line-height:1.6;">
+          <strong>真相：沒有點名反對 Anthropic 或喊 #DeClaude，但釋出強烈「去單一依賴」訊號。</strong> 納德拉於台北 12/20 23:36 在 X 分享長文《火的不對稱性與網路安全的新物理學》，回應摩根大通 CEO 稱向 AI 實驗室買防禦像「跟縱火犯買滅火器」；他警告前沿 AI 每次升級恐對世界課徵<strong>「永久稅」</strong>，呼籲實驗室給防禦者早期存取權，並強調防禦系統<strong>應混用多家族模型、不要押注單一家族</strong>。由於微軟既是 Anthropic 金主（承諾最高 $50 億）又正面承受 Claude Code 衝擊 VS Code，此文被社群解讀為微妙張力。<br>
+          <strong>其他巨頭動向：</strong>截至 10:43，OpenAI（Sam Altman）、Google（Pichai / Hassabis）、Meta（Zuckerberg）與 Anthropic（Dario Amodei）均<strong>尚未親自點名回應</strong>。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4 -->
+  <section class="panel grid-2" id="t4">
+    <div class="col-stack">
+      <div class="card">
+        <h2>週一（12/21）三燈雙向認錯線矩陣 <span class="badge b-amber">嚴守紀律</span></h2>
+        <div class="light-card light-green">
+          <h3 class="text-green">綠燈｜軋空／論點失效（守穩 $153–$155 並創 $155.99+ 新高）</h3>
+          <p><strong>含義：</strong>Nasdaq-100 被動買盤吞噬週末負評，或 Anthropic 火速發布 FAQ 退讓。<br><strong>應對：</strong>空方假設失效，嚴禁逆勢硬空或虧損攤平。</p>
+        </div>
+        <div class="light-card light-amber">
+          <h3 class="text-amber">黃燈｜區間震盪觀察（$150.00 ～ $137.50）</h3>
+          <p><strong>含義：</strong>週末永續合約 $151.10 已先行測試 $150 防守；週一多空正面拉鋸等待企業端表態。<br><strong>應對：</strong>維持高優先觀察清單，若試單嚴控不超過總資金 3%。</p>
+        </div>
+        <div class="light-card light-red">
+          <h3 class="text-red">紅燈｜右側轉空確認（放量跌破 $137.50 → $131.40）</h3>
+          <p><strong>含義：</strong>週五 12.78% 指數買盤漲幅全數回吐，利多出盡與負評共振成立。<br><strong>應對：</strong>銜接 2027/1–2 月 10.09 億股解禁窗口，優先採 Bear Put Spread 控死最大虧損。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>四大情境推演與放空工具對比 <span class="badge b-blue">風險封頂</span></h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>情境</th><th>觸發條件</th><th>預期路徑</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>情緒噪音</td><td>官方修正政策、企業零流失</td><td>高檔震盪，空單被軋</td></tr>
+              <tr><td>信任折價</td><td>維持原案、開發者持續外移</td><td>破 $137.5 往 $131 修正</td></tr>
+              <tr><td>估值重估</td><td>具名企業遷移＋HY OAS &gt; 4%</td><td>P/S 與算力承諾連動壓縮</td></tr>
+              <tr><td>同業跟進</td><td>OpenAI/Google 推類似封鎖</td><td>Anthropic 孤立度下降，反彈</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="mini-box" style="font-size:12px;">
+          <strong>工具優先序：</strong>① <strong>遠月 Bear Put Spread</strong>（首選，抗高 IV 與跳空） ② 避免無保護融券裸空（流通僅 7.4–9.8%，虧損無上限） ③ 審慎對待 <code>ANDD (-2x)</code>（每日重設耗損）。
+        </div>
+      </div>
+
+      <div class="mini-box" style="border-left: 4px solid var(--amber); background: rgba(245,158,11,0.08); padding: 11px 13px;">
+        <div class="lbl" style="color:#fcd34d; font-weight:800; font-size:12.5px;">🔍 紅隊快查｜微軟執行長「納德拉」真的也加入反對了嗎？（截至 12/21 10:43）</div>
+        <div style="font-size:12.4px; color:#f1f5f9; margin-top:4px; line-height:1.6;">
+          <strong>真相：沒有點名反對 Anthropic 或喊 #DeClaude，但釋出強烈「去單一依賴」訊號。</strong> 納德拉於台北 12/20 23:36 在 X 分享長文《火的不對稱性與網路安全的新物理學》，回應摩根大通 CEO 稱向 AI 實驗室買防禦像「跟縱火犯買滅火器」；他警告前沿 AI 每次升級恐對世界課徵<strong>「永久稅」</strong>，呼籲實驗室給防禦者早期存取權，並強調防禦系統<strong>應混用多家族模型、不要押注單一家族</strong>。由於微軟既是 Anthropic 金主（承諾最高 $50 億）又正面承受 Claude Code 衝擊 VS Code，此文被社群解讀為微妙張力。<br>
+          <strong>其他巨頭動向：</strong>截至 10:43，OpenAI（Sam Altman）、Google（Pichai / Hassabis）、Meta（Zuckerberg）與 Anthropic（Dario Amodei）均<strong>尚未親自點名回應</strong>。
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>[A] / [B] / [C] 審計級證據分級與 72 小時查核表 <span class="badge b-green">紅隊留痕</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>等級</th><th>已核實事實與出處</th><th>待追蹤驗證</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge b-green">[A]</span></td>
+              <td>Anthropic 官網 /news 至 12/21 10:43 無新聲明；原始公告與承認 6 月暗中降智完整存證。</td>
+              <td>Dario Amodei / McCandlish 是否發 FAQ 或學者豁免。</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-green">[A]</span></td>
+              <td>GitHub API 實測 <code>the-shop/mitnc</code> 達 <strong>13,356 星、355 Fork</strong>（較凌晨 +3,537 星）。</td>
+              <td>主流企業或基金會是否真正切換授權（不只看星數）。</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-green">[A]</span></td>
+              <td>Hyperliquid API（10:43）：<code>xyz:ANT</code> <strong>$151.07</strong>（-2.58%，<strong>費率急翻負年化 -30.6%</strong>）、<code>xyz:MSFT</code> $457.28（+1.13%）。</td>
+              <td>觀察費率是否續維持深度負值與 OI 變化。</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-green">[A]</span></td>
+              <td>Yahoo Finance：台股 12/21 盤中 <strong>39,568 點（+2.94%）</strong>、台積電 <strong>2,195 元</strong>、緯穎 1,660 元；NQ=F 28,163.25。</td>
+              <td>今晚 22:30 美股開盤守不守 $150 與 $137.50 分水嶺。</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-blue">[B]</span></td>
+              <td>納德拉長文《火的不對稱性》（12/20 23:36，未點名反對但籲混用多家族模型）；Nasdaq-100 12/21 納入（估 $127 億）。</td>
+              <td>Altman / Hassabis / Pichai / Zuckerberg 是否打破沉默表態。</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-blue">[B]</span></td>
+              <td>Axios / TechCrunch / 鉅亨網交叉報道；FRED 12/17 HY OAS 3.71%、IG OAS 0.99%。</td>
+              <td>具名企業公開轉移工作負載與債市利差轉折。</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-amber">[C]</span></td>
+              <td>dumpclaude.com 自報退訂、迷因幣 $DECLAUDE 喊單、部分 AI 農場文稱券源全面歸零。</td>
+              <td>嚴格區隔噪音與實質財務流失，不單獨作決策依據。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mini-box" style="margin-top:4px; font-size:12px; color:#cbd5e1;">
+        <strong>免責與去識別化聲明：</strong>本互動戰情室全部數據截至 2026-12-21 10:43（台北），已完成公開發布前去識別化檢查，不含任何內部機構名稱或個人投資指示，僅供策略研究與跨維度驗證參考。
+      </div>
+
+      <div class="mini-box" style="border-left: 4px solid var(--amber); background: rgba(245,158,11,0.08); padding: 11px 13px;">
+        <div class="lbl" style="color:#fcd34d; font-weight:800; font-size:12.5px;">🔍 紅隊快查｜微軟執行長「納德拉」真的也加入反對了嗎？（截至 12/21 10:43）</div>
+        <div style="font-size:12.4px; color:#f1f5f9; margin-top:4px; line-height:1.6;">
+          <strong>真相：沒有點名反對 Anthropic 或喊 #DeClaude，但釋出強烈「去單一依賴」訊號。</strong> 納德拉於台北 12/20 23:36 在 X 分享長文《火的不對稱性與網路安全的新物理學》，回應摩根大通 CEO 稱向 AI 實驗室買防禦像「跟縱火犯買滅火器」；他警告前沿 AI 每次升級恐對世界課徵<strong>「永久稅」</strong>，呼籲實驗室給防禦者早期存取權，並強調防禦系統<strong>應混用多家族模型、不要押注單一家族</strong>。由於微軟既是 Anthropic 金主（承諾最高 $50 億）又正面承受 Claude Code 衝擊 VS Code，此文被社群解讀為微妙張力。<br>
+          <strong>其他巨頭動向：</strong>截至 10:43，OpenAI（Sam Altman）、Google（Pichai / Hassabis）、Meta（Zuckerberg）與 Anthropic（Dario Amodei）均<strong>尚未親自點名回應</strong>。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    2026-12-21 旗艦決策戰情室｜離線單檔零外部 CDN｜資料來源：Anthropic 官方公告、GitHub API、Hyperliquid API、Yahoo Finance、Axios、TechCrunch、FRED｜僅供研究參考，非投資建議
+  </footer>
+</div>
+
+<script>
+  // Audio drawer toggle
+  const toggleAudioBtn = document.getElementById('toggleAudioBtn');
+  const audioDrawer = document.getElementById('audioDrawer');
+  const podcastAudio = document.getElementById('podcastAudio');
+  toggleAudioBtn.addEventListener('click', () => {
+    const isOpen = audioDrawer.classList.toggle('open');
+    toggleAudioBtn.textContent = isOpen ? '⏸ 收合 Podcast 播放器' : '🎧 收聽白話 Podcast';
+    if (isOpen && podcastAudio.paused) {
+      podcastAudio.play().catch(() => {});
+    }
+  });
+
+  // Tab switching
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.panel');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+      tabBtns.forEach(b => b.classList.toggle('active', b === btn));
+      panels.forEach(p => p.classList.toggle('active', p.id === target));
+    });
+  });
+
+  // Dynamic valuation slider
+  const revSlider = document.getElementById('revSlider');
+  const psSlider = document.getElementById('psSlider');
+  const revLabel = document.getElementById('revLabel');
+  const psLabel = document.getElementById('psLabel');
+  const outCap = document.getElementById('outCap');
+  const outPrice = document.getElementById('outPrice');
+  const outUpside = document.getElementById('outUpside');
+  const outTag = document.getElementById('outTag');
+  const outNarrative = document.getElementById('outNarrative');
+  const SPOT = 155.07;
+  const SHARES_B = 13.3; // ~133億股
+
+  function updateValuation() {
+    const rev100M = Number(revSlider.value); // 億美元
+    const revB = rev100M / 10.0; // 十億美元
+    const ps = Number(psSlider.value);
+    const capB = revB * ps;
+    const capT = capB / 1000.0;
+    const price = capB / SHARES_B;
+    const pct = ((price - SPOT) / SPOT) * 100;
+
+    revLabel.textContent = rev100M.toLocaleString() + ' 億美元';
+    psLabel.textContent = ps.toFixed(1) + ' 倍';
+    outCap.textContent = '$' + capT.toFixed(2) + ' 兆';
+    outPrice.textContent = '$' + price.toFixed(2);
+    outUpside.textContent = (pct >= 0 ? '+' : '') + pct.toFixed(1) + '%';
+    outUpside.className = 'val ' + (pct >= 5 ? 'text-green' : pct <= -10 ? 'text-red' : 'text-amber');
+
+    if (pct <= -25) {
+      outTag.textContent = '顯著估值收縮區';
+      outNarrative.textContent = `在年化營收 ${rev100M.toLocaleString()} 億美元、${ps.toFixed(1)}x P/S 假設下，合理價 $${price.toFixed(2)} 已跌破 $137.50 多空分水嶺。若配合 2027/1–2 月 10.09 億股解禁，波段修正壓力明確。`;
+    } else if (pct < 0) {
+      outTag.textContent = '估值偏滿 / 溫和修正';
+      outNarrative.textContent = `合理價 $${price.toFixed(2)} 低於週五收盤 $${SPOT}，代表目前股價已提前預支高成長與指數被動買盤，容錯空間偏窄。`;
+    } else if (pct < 15) {
+      outTag.textContent = '合理偏多 / 區間震盪';
+      outNarrative.textContent = `合理價 $${price.toFixed(2)} 高於現價，需確認企業端沒有公開遷移、且 Q4 季增維持 35%–40% 以上才能支撐倍數。`;
+    } else {
+      outTag.textContent = '高成長兌現劇本';
+      outNarrative.textContent = `若 2027 營收成功達 ${rev100M.toLocaleString()} 億美元且倍數撐在 ${ps.toFixed(1)}x，空方論點將面臨明顯軋空風險。`;
+    }
+  }
+  revSlider.addEventListener('input', updateValuation);
+  psSlider.addEventListener('input', updateValuation);
+  document.querySelectorAll('[data-preset]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const [r, p] = btn.dataset.preset.split(',');
+      revSlider.value = r;
+      psSlider.value = p;
+      updateValuation();
+    });
+  });
+  updateValuation();
+
+  // Actors & Supply Chain explorer
+  const ACTORS = [
+    {
+      name: "@NVIDIAAI（輝達官方 AI）",
+      cat: "輝達與晶片鏈",
+      stance: "暗諷批評",
+      badge: "b-red",
+      summary: "「Trying to restrict research confuses us.」附黃仁勳開源訪談",
+      role: "輝達官方帳號｜2026-12-20 09:18（台北）",
+      quote: "Trying to restrict research confuses us.（配發黃仁勳 2026 年 3 月 Lex Fridman 訪談 25 秒片段）",
+      metric: "288.1 萬瀏覽｜47,547 讚（讚數逾原公告 3 倍）",
+      insight: "輝達雖承諾投資 Anthropic 最高百億美元，但商業核心是「賣鏟子給全世界」。開源模型越分散，通用 GPU 需求越大。六字未點名卻精準搶下中立生態盟主位置。",
+      watch: "觀察輝達是否點名批評，或將 Nemotron 開放生態直接行銷給被攔截的學者。"
+    },
+    {
+      name: "@ctnzr（Bryan Catanzaro）",
+      cat: "輝達與晶片鏈",
+      stance: "力挺開源",
+      badge: "b-blue",
+      summary: "輝達副總裁回應「This is our ambition」推動 Nemotron 開源",
+      role: "輝達應用深度學習研究副總裁｜12/18–12/20",
+      quote: "releasing the base models, as well as our own post-trained models, all under OpenMDW. / Nemotron has never been more important.",
+      metric: "系列貼文數萬瀏覽，轉推呼應開源陣營",
+      insight: "同一週輝達同步推廣 Nemotron 4 Ultra 與 Mistral 合作，與 Anthropic 封鎖預訓練形成鮮明對比。",
+      watch: "追蹤 OpenMDW 授權模型在開發者社群的下載與遷移熱度。"
+    },
+    {
+      name: "@satyanadella（微軟 CEO 納德拉）",
+      cat: "資本與華府",
+      stance: "微妙張力",
+      badge: "b-amber",
+      summary: "長文批 AI 升級課「永久稅」、籲防禦勿依賴單一模型家族",
+      role: "Microsoft 執行長｜2026-12-20 23:36（台北）",
+      quote: "buying a fire extinguisher from the arsonists... every advance in AI capability raises what everyone else has to spend on defense, imposing a permanent tax on the world. ... priced at the cost of compute (vs. tokens with high margins) for all defenders across the economy!",
+      metric: "回應 JPM CEO Dimon「向縱火犯買滅火器」比喻，引發全網對照",
+      insight: "紅隊查核真相：納德拉沒有點名反對 Anthropic 或喊 #DeClaude；但微軟承諾投資 Anthropic 最高 $50 億又面臨 Claude Code 衝擊 VS Code，此文明確傳達「不押注單一模型家族」的立場。",
+      watch: "觀察微軟是否進一步在 Azure / Copilot 降低對單一閉源模型依賴。"
+    },
+    {
+      name: "NVDA / 台股 AI 供應鏈",
+      cat: "開源授權與台股鏈",
+      stance: "盤中創高",
+      badge: "b-green",
+      summary: "12/21 盤中台股大漲 +1,131 點衝 39,568；台積電 2,195 元",
+      role: "全球算力基礎設施｜Yahoo Finance 12/21 10:43 盤中",
+      quote: "加權 39,568.36 (+2.94%)｜台積電 2,195 (+3.29%)｜緯穎 1,660 (+3.75%)｜廣達 288.0 (+2.49%)｜緯創 151.5 (+2.02%)｜鴻海 226.0 (+1.57%)。",
+      metric: "xyz:NVDA $140.00（費率翻正）；xyz:MSFT $457.28 (+1.13%)",
+      insight: "實盤鐵證：週一亞股 AI 硬體鏈強勁創高，證明 #DeClaude 目前屬 Anthropic 單一公司聲譽與估值爭議，尚未傷及 AI 伺服器與晶圓代工需求。",
+      watch: "若未來前沿實驗室集體放慢預訓練並下修資本支出，才可能間接影響供應鏈。"
+    },
+    {
+      name: "the-shop/mitnc (MITNC-1.0)",
+      cat: "開源授權與台股鏈",
+      stance: "授權反制",
+      badge: "b-red",
+      summary: "GitHub 10:43 實測飆至 13,356 星（較凌晨再增 +3,537 星）",
+      role: "MIT + NO CLAUDE 排他授權｜2026-12-19 21:24 建立",
+      quote: "給予所有人 MIT 式權利，唯獨排除 Anthropic、其爬蟲、訓練與評估管線及內部研究模型。",
+      metric: "13,356 Stars｜355 Forks（12/21 10:43 API 實測）",
+      insight: "紅隊法務核實：該授權違反 OSI 開放原始碼定義 §5「不得歧視特定個人或團體」，屬 source-available 抗議授權而非 OSI 開源授權，法院尚未檢驗且企業合規難全面採用。",
+      watch: "別只看星數，盯大型基金會或企業主流 repo 是否實質切換。"
+    },
+    {
+      name: "Eric Hartford（Dolphin 開源）",
+      cat: "開源授權與台股鏈",
+      stance: "抵制首發",
+      badge: "b-red",
+      summary: "公告後 30 分鐘連發 12 則 #BoycottAnthropic，倡改授權",
+      role: "Quixi AI / Dolphin 開源負責人｜12/19",
+      quote: "連發 Boycott Anthropic 並倡議修改 Apache 2.0 與 MIT 授權條款禁止 Anthropic 使用。",
+      metric: "公告後 8 小時「Boycott Anthropic」原創文從 5 則暴增至 96 則",
+      insight: "是把抗議從單純取消訂閱升級成「授權條款封殺」的最早推手。",
+      watch: "關注其主導之開源模型專案是否實質更換授權。"
+    },
+    {
+      name: "Thomas Wolf（Hugging Face）",
+      cat: "AI領袖與學術",
+      stance: "授權反制",
+      badge: "b-red",
+      summary: "公開提議制定明確排除 Anthropic 員工使用的開源授權",
+      role: "Hugging Face 共同創辦人兼首席科學長｜12/19–12/20",
+      quote: "提議推出針對性授權排除 Anthropic 員工使用社群開源軟體與模型。",
+      metric: "與 CEO Delangue 雙雙公開表態，強化開源陣營對立",
+      insight: "代表全球最大開源模型平台高層已從口頭批評延伸到生態規則討論。",
+      watch: "觀察 Hugging Face 平台是否調整相關授權標籤與審查規範。"
+    },
+    {
+      name: "@BasedBeffJezos（e/acc 創辦人）",
+      cat: "AI領袖與學術",
+      stance: "加速派抵制",
+      badge: "b-red",
+      summary: "連喊 #declaude、Boycott Anthropic 與 Team Nvidia",
+      role: "Guillaume Verdon｜有效加速主義發起人｜12/19–12/20",
+      quote: "It's time to #declaude / Time to cancel subscriptions, boycott Anthropic... Team Nvidia all the way.",
+      metric: "動員加速主義社群，與楊立昆罕見站同一陣線",
+      insight: "標誌著原本立場迥異的學術派（LeCun）與加速派（e/acc）在此議題上罕見合流。",
+      watch: "觀察社群動員是否從 X 擴散至企業採購與工程師招聘口碑。"
+    },
+    {
+      name: "@EMostaque（Stability AI 創辦人）",
+      cat: "AI領袖與學術",
+      stance: "退訂追蹤",
+      badge: "b-red",
+      summary: "發起取消 Claude Ultra 訂閱投票，稱數百用戶已取消",
+      role: "Emad Mostaque｜12/19 23:32",
+      quote: "Looks like #declaude is a thing.（自述早已取消並發起社群投票）",
+      metric: "回報數百名 Ultra 用戶取消（自報樣本，非正式流失率）",
+      insight: "提供個人與進階訂閱層的溫度計，但無法直接推估 B2B 企業合約流失比例。",
+      watch: "等待具名企業公告或第三方 API 流量追蹤數據。"
+    },
+    {
+      name: "Kundaje / Ermon / Domingos",
+      cat: "AI領袖與學術",
+      stance: "學界反彈",
+      badge: "b-red",
+      summary: "史丹佛與華大教授群公開切割，捍衛科學傳播本質",
+      role: "史丹佛 / 華盛頓大學 AI 教授群｜12/19–12/20",
+      quote: "Kundaje: officially done with Anthropic / Ermon: The spread of discoveries is the point of science.",
+      metric: "Kundaje 單則 7.16 萬瀏覽；跨校研究圈強烈反彈",
+      insight: "學術界對 Anthropic 的信任折損最重，恐影響未來頂尖研究人才招募管道。",
+      watch: "觀察頂會論文與大學實驗室是否公開棄用 Claude 工具鏈。"
+    },
+    {
+      name: "@ylecun（楊立昆）",
+      cat: "AI領袖與學術",
+      stance: "強烈抵制",
+      badge: "b-red",
+      summary: "喊出「Time to declaude 💯」，成為運動主標語",
+      role: "圖靈獎得主、AMI Labs 主席｜12/19 22:30",
+      quote: "Time to declaude 💯（回覆 Alex Cheema 並轉推 MIT + NO CLAUDE）",
+      metric: "77.1 萬瀏覽｜1.72 萬讚",
+      insight: "圖靈獎得主背書讓零星抱怨升級為跨平台運動；帶動 #DeClaude 每小時貼文由個位數飆升至 400–590 則。",
+      watch: "觀察學界是否聯署或轉向開源預訓練工具。"
+    },
+    {
+      name: "@ClementDelangue",
+      cat: "AI領袖與學術",
+      stance: "強烈批評",
+      badge: "b-red",
+      summary: "批「非常糟糕的決定，讓世界更不安全、權力更集中」",
+      role: "Hugging Face 執行長｜12/19 14:44",
+      quote: "Sorry to be blunt Sam but I believe it's a very bad decision that makes the world much more unsafe.",
+      metric: "105.8 萬瀏覽｜2.9 萬讚",
+      insight: "最大開源模型平台執行長公開反對，象徵意義極高；同時自身也與封閉前沿模型存在陣營競爭。",
+      watch: "Hugging Face 是否推出針對 Claude 替代的開源訓練工具包。"
+    },
+    {
+      name: "@alexocheema",
+      cat: "AI領袖與學術",
+      stance: "抵制發起",
+      badge: "b-red",
+      summary: "「terrible. misanthropic.」並喊出 declaude",
+      role: "EXO Labs 共同創辦人｜12/19 15:04",
+      quote: "terrible. misanthropic. time to declaude.",
+      metric: "19.9 萬瀏覽｜4,613 讚",
+      insight: "為 #DeClaude 一詞早期高傳播源頭，直接促成楊立昆回覆放大。",
+      watch: "追蹤開源分散式訓練工具的關注度變化。"
+    },
+    {
+      name: "@XiongChenyan / Nathan Lambert",
+      cat: "AI領袖與學術",
+      stance: "實質退訂",
+      badge: "b-red",
+      summary: "CMU 教授取消整個團隊訂閱；Lambert 批過河拆橋",
+      role: "卡內基美隆大學 / Trillium Labs｜12/19–12/20",
+      quote: "Canceled all my group's Claude subscriptions. / 倉促地把機器學習知識的梯子抽走。",
+      metric: "Xiong 29.7 萬瀏覽｜7,778 讚",
+      insight: "研究團隊退訂屬實質個案，但學術圈整體營收占比仍待驗證，目前尚不足以推估企業流失率。",
+      watch: "觀察更多大學實驗室或企業 AI 團隊是否跟進公開公告。"
+    },
+    {
+      name: "@elonmusk（馬斯克）",
+      cat: "資本與華府",
+      stance: "強烈批評",
+      badge: "b-red",
+      summary: "批護欄波及範圍太大，並回覆輝達「Good point」",
+      role: "xAI / Tesla 執行長｜12/19 12:58 & 12/20 13:25",
+      quote: "In the past, the blast radius of these 'safeguards' has been way too large... Good point.",
+      metric: "原回覆 199 萬瀏覽｜輝達回覆 35.9 萬瀏覽",
+      insight: "以競爭對手身分放大「誤傷正當研究」敘事，但也須留意 xAI 與 Anthropic 直接競爭，且 SpaceX 同時是 Anthropic 客戶。",
+      watch: "xAI Grok 是否藉機宣傳無研究限制或遷移優惠。"
+    },
+    {
+      name: "@TimSweeneyEpic",
+      cat: "資本與華府",
+      stance: "強烈批評",
+      badge: "b-red",
+      summary: "比喻 Unreal Engine 禁止做競品，直指絕非安全功能",
+      role: "Epic Games 執行長｜12/19–12/20",
+      quote: "Imagine if Epic banned using Unreal Engine to develop products that compete with ours.",
+      metric: "最高單則 47.7 萬瀏覽｜1.4 萬讚",
+      insight: "「平台反競爭」類比極具殺傷力，容易被非技術背景的媒體與監管官員直接讀懂。",
+      watch: "觀察反壟斷輿論是否延燒至國會聽證或主管機關。"
+    },
+    {
+      name: "@DavidSacks",
+      cat: "資本與華府",
+      stance: "反壟斷批判",
+      badge: "b-red",
+      summary: "12/21 再轟「若信 AI 會毀滅人類，應關門而非立法保護壟斷」",
+      role: "白宮科技顧問委員會共同主席｜12/19–12/21",
+      quote: "12/21: If you truly believe AI will kill us all, you should lock Anthropic’s doors, not pass legislation to protect its monopoly.",
+      metric: "持續升溫至華府最高政策層級定調",
+      insight: "最關鍵的政策層風險：一旦華府接受「以安全之名築護城河」的標籤，Anthropic 推動立法等待期的難度大增。",
+      watch: "後續聯邦與州層級 AI 立法辯論與聽證會方向。"
+    },
+    {
+      name: "@SarahGuo / @APompliano",
+      cat: "資本與華府",
+      stance: "批評移除",
+      badge: "b-amber",
+      summary: "稱「抽梯子 ladder-pulling」；Pompliano 稱產品已移除",
+      role: "Conviction 創投 / 投資人｜12/19–12/20",
+      quote: "the Friday evening ladder-pulling from Ant / This is absurd",
+      metric: "Sarah Guo 約 11.5 萬瀏覽",
+      insight: "創投與新創圈出現實際移除敘事，但仍需觀察是否蔓延至大型上市公司客戶。",
+      watch: "大型 SaaS / 開發工具公司是否公開縮減 Claude API 用量。"
+    },
+    {
+      name: "@Sam_McCandlish",
+      cat: "官方與緩頰",
+      stance: "官方公告",
+      badge: "b-blue",
+      summary: "宣布封鎖預訓練研究、內部豁免，並承認 6 月暗降智",
+      role: "Anthropic 共同創辦人暨 RSO｜12/19 10:49",
+      quote: "Our internal research models do not have these limits. ... triggering the safeguard invisibly was the wrong choice.",
+      metric: "2,310 萬瀏覽｜15,366 讚｜11,040 回覆（12/21 00:32）",
+      insight: "截至今早 09:05，官網 /news 仍無後續 FAQ 或退讓。僅回覆一名支持者「Thanks for the thoughtful response」，沉默讓反對敘事先定型。",
+      watch: "美東週一開盤前或盤中是否緊急補發 FAQ 或學者豁免管道。"
+    },
+    {
+      name: "@DarioAmodei / @AnthropicAI",
+      cat: "官方與緩頰",
+      stance: "保持沉默",
+      badge: "b-amber",
+      summary: "至 12/21 10:43 逾 47 小時無新發文；其他巨頭 CEO 亦未點名",
+      role: "Anthropic 執行長與官方帳號｜截至 12/21 10:43",
+      quote: "官網 /news 最新條目仍停在 2026-12-18；Altman、Hassabis、Pichai、Zuckerberg 亦未親自點名表態。",
+      metric: "官方零新增說明",
+      insight: "沉默策略短期避免把爭議推上更高熱搜，但若今晚美股開盤跌破 $150 甚至 $137.50，管理層恐面臨投資人關係壓力。",
+      watch: "是否改由公關或執行長親上火線回應華爾街疑慮。"
+    },
+    {
+      name: "Ted Sanders / @scaling01",
+      cat: "官方與緩頰",
+      stance: "理解/平衡",
+      badge: "b-green",
+      summary: "認為安全立場前後一致；免費釋出算力倍增器有風險",
+      role: "OpenAI 研究員 / 產業評論｜12/20",
+      quote: "I respect it, tbh. / 沒有人說只有 Anthropic 可以開發 AGI，只是不該免費送出好幾倍有效算力。",
+      metric: "scaling01 單則 2.0–2.9 萬瀏覽",
+      insight: "提供重要的反方平衡視角：Anthropic 確有延後 6 週預訓練與 14 天等待期，並非毫無安全一致性；同時提醒輝達也有開源商業利益。",
+      watch: "觀察是否有更多前沿安全研究員發聲，甚至出現其他實驗室跟進限制。"
+    },
+    {
+      name: "Vamsi Batchu（DeepMind）",
+      cat: "官方與緩頰",
+      stance: "順勢行銷",
+      badge: "b-blue",
+      summary: "貼出 Gemini 匯入記憶功能，強調切換很容易",
+      role: "Google DeepMind 產品經理｜12/20",
+      quote: "強調透過記憶匯入降低從競品切換至 Gemini 的摩擦成本。",
+      metric: "開發者社群積極轉發",
+      insight: "Google 與 OpenAI 執行長層級雖未正面攻擊，但基層產品團隊已把遷移成本變成行銷武器。",
+      watch: "觀察 Gemini 與 OpenAI 是否推出正式的企業級遷移補貼計畫。"
+    }
+  ];
+
+  const actorTbody = document.getElementById('actorTbody');
+  const searchInput = document.getElementById('searchInput');
+  const catChips = document.querySelectorAll('#t3 .chip');
+  let activeCat = '全部';
+  let selectedIdx = 0;
+
+  function showDetail(item) {
+    document.getElementById('dName').textContent = item.name;
+    document.getElementById('dRole').textContent = item.role;
+    document.getElementById('dQuote').textContent = item.quote;
+    document.getElementById('dMetric').textContent = item.metric;
+    document.getElementById('dInsight').textContent = item.insight;
+    document.getElementById('dWatch').textContent = item.watch;
+    const db = document.getElementById('dBadge');
+    db.textContent = item.stance;
+    db.className = 'badge ' + item.badge;
+  }
+
+  function renderActors() {
+    const q = (searchInput.value || '').trim().toLowerCase();
+    const filtered = ACTORS.map((a, idx) => ({ ...a, idx })).filter(a => {
+      const catOk = activeCat === '全部' || a.cat === activeCat;
+      const qOk = !q || [a.name, a.cat, a.stance, a.summary, a.quote, a.insight].join(' ').toLowerCase().includes(q);
+      return catOk && qOk;
+    });
+    actorTbody.innerHTML = '';
+    if (!filtered.length) {
+      actorTbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#94a3b8;padding:18px;">查無符合條件的資料</td></tr>';
+      return;
+    }
+    if (!filtered.some(x => x.idx === selectedIdx)) selectedIdx = filtered[0].idx;
+    filtered.forEach(item => {
+      const tr = document.createElement('tr');
+      tr.className = 'clickable' + (item.idx === selectedIdx ? ' selected' : '');
+      tr.innerHTML = `<td><strong>${item.name}</strong></td><td>${item.cat}</td><td><span class="badge ${item.badge}">${item.stance}</span></td><td>${item.summary}</td>`;
+      tr.addEventListener('click', () => {
+        selectedIdx = item.idx;
+        showDetail(ACTORS[item.idx]);
+        renderActors();
+      });
+      actorTbody.appendChild(tr);
+    });
+    showDetail(ACTORS[selectedIdx]);
+  }
+
+  catChips.forEach(ch => {
+    ch.addEventListener('click', () => {
+      activeCat = ch.dataset.cat;
+      catChips.forEach(c => c.classList.toggle('active', c === ch));
+      renderActors();
+    });
+  });
+  searchInput.addEventListener('input', renderActors);
+  renderActors();
+</script>
+</body>
+</html>
